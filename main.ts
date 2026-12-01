@@ -58,7 +58,7 @@ MATCH:a=>{const s=lk(a,2,3);if(isE(s))return s;const[v,q]=s;let t=1;if(a.length=
 CONCAT:a=>{let s='';for(const x of a){const q=rcOf(x);for(const v of q?all(q):[ev(x)]){const t=tS(v);if(isE(t))return t;s+=t;}}return s;},
 LEFT:a=>side(a,1),RIGHT:a=>side(a,0),
 LEN:a=>{if(!cn(a,1,1))return VL;const t=tS(ev(a[0]));return isE(t)?t:t.length;},
-DATE:a=>{if(!cn(a,3,3))return VL;const p=a.map(x=>ia(x));for(const v of p)if(isE(v))return v;if(p[0]<1900||p[0]>9999)return NU;const ms=p[0]*12+p[1]-1,y=fl(ms/12),s=Date.UTC(y,ms-y*12,1)/864e5+25569+p[2]-1;return s<61||s>2958465?NU:s;},
+DATE:a=>{if(!cn(a,3,3))return VL;const p=a.map(x=>ia(x));for(const v of p)if(isE(v))return v;if(p[0]<1900||p[0]>9999)return NU;const ms=p[0]*12+p[1]-1,y=fl(ms/12),s=Date.UTC(y,ms-y*12,1)/864e5+25569+p[2]-1;return s>=61&&s<=2958465?s:NU;},
 YEAR:a=>part(a,0),MONTH:a=>part(a,1),DAY:a=>part(a,2)};
 function ev(x){
 if(x[0]==='l')return x[1];if(x[0]==='r')return get(x[1],x[2]);if(x[0]==='g')return VL;
